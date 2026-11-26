@@ -74,7 +74,7 @@ namespace Student_Course
 
                     case "2":
                         for (int i = 0; i < course.count; i++)
-                            Console.WriteLine(course[i]);
+                            Console.WriteLine("You are enrolled in: " + course.ToString()  +" course.");
                         break;
 
                     case "3":

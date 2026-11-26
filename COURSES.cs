@@ -13,9 +13,8 @@ namespace Student_Course
 
         public struct Course
         {
-            const int d_pass = 3536;  // password to set degreesdo
+            const int d_pass = 3536;  // password to set degreesdo 
             const int cn_pass = 2484;   // password to set course names
-
 
             Dictionary<string, int> C_degree;
             string[] C_code_name;
@@ -121,7 +120,14 @@ namespace Student_Course
 
                 return false;
             }
-
+            public override string ToString()
+            {
+                if(C_code_name==null || C_code_name.Length == 0)
+                {
+                    return "No courses enrolled.";
+                }
+               return string.Join(", ", C_code_name);
+            }
         }
 
 
