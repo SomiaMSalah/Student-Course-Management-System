@@ -1,6 +1,6 @@
 # 🎓 Student Course Management System
 
-![C#] [.NET] [Visual Studio] [Status]
+
 A console-based Student Course Management System built with C# and .NET. This application streamlines student registration, course enrollment, and academic performance tracking with built-in access control and defensive input handling.
 
 ---
