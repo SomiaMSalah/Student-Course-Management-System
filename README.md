@@ -5,18 +5,25 @@
 ![Visual Studio](https://shields.io)
 ![Status](https://shields.io)
 
-A console-based Student Course Management System built with C# and .NET. This application streamlines student registration, course enrollment, and academic performance tracking with built-in security for sensitive operations.
+A console-based Student Course Management System built with C# and .NET. This application streamlines student registration, course enrollment, and academic performance tracking with built-in access control and defensive input handling.
 
 ---
 
 ## ✨ Features
 
-* Student Registration: Easily register new students into the system.
-* Course Enrollment: Enroll students in available courses with validation checks to prevent duplicates or invalid entries.
-* Grade Management: Set, update, and view student grades for each enrolled course.
-* GPA / Average Calculation: Automatically calculate the average degree for students based on their course grades.
-* Security & Access Control: Password-protected operations for modifying grades and courses to ensure data integrity.
-* Student Directory: Display a comprehensive list of all registered students and their details.
+* Student Registration & Directory: Register new students by ID or list all currently registered students (-1 shortcut).
+* Course Enrollment & Validation: Enroll students in available courses (Math, Physics, Programming) with case-insensitive checks to prevent duplicate or invalid entries.
+* Grade Management: Set, update, and view student grades with automated performance feedback.
+* GPA / Average Calculation: Dynamically calculate the average degree for each student based on recorded grades.
+* Role-Based Access Control: Password-protected administrative and instructor layers inside custom indexers to safeguard grade entries and course modifications.
+
+---
+
+## 🛠️ Technical Highlights
+
+* Overloaded Custom Indexers: Implemented both int-based (course code renaming) and string-based (grade assignment/retrieval) indexers inside the Course struct.
+* Defensive Programming: Utilized int.TryParse with out parameters, .Trim(), and StringComparer.OrdinalIgnoreCase to prevent runtime crashes and ensure clean data lookups.
+* Exception Handling: Structured try-catch blocks handling KeyNotFoundException for ungraded courses.
 
 ---
 
@@ -26,21 +33,20 @@ To access restricted administrative actions, use the following default passwords
 
 | Operation Type | Variable | Default Password |
 | :--- | :--- | :---: |
-| Grade Modifications | d_pass | 3536 |
-| Course Modifications | cn_pass | 2484 |
+| Grade Modifications (Instructor) | d_pass | 3536 |
+| Course Renaming (Admin) | cn_pass | 2484 |
 
 ---
 
 ## 📸 Demo / Preview
-
-<img width="1920" height="1020" alt="Screenshot 2026-11-26 210903" src="https://github.com/user-attachments/assets/2e1799cb-eb82-4b16-a2ea-547d0e6dfbd9" />
+<img width="759" height="955" alt="Screenshot 2026-11-27 081509" src="https://github.com/user-attachments/assets/ee16f3ca-addb-420a-8a45-a490a05d8162" />
 
 
 ---
 
 ## 🧪 Test Cases & Quality Assurance
 
-The system has been thoroughly tested against core functional and edge-case scenarios:
+The system has been verified against 6 core functional and edge-case scenarios:
 
 | Test ID | Test Scenario | Status |
 | :--- | :--- | :---: |
@@ -57,12 +63,12 @@ The system has been thoroughly tested against core functional and edge-case scen
 
 ### Prerequisites
 * [.NET SDK](https://microsoft.com) installed on your machine.
-* Visual Studio (or any C# compatible IDE).
+* Visual Studio or VS Code.
 
 ### Installation & Running
 1. Clone the repository:
   
-   git clone https://github.com
+   git clone https://github.com/SomiaMSalah/Student-Course-Management-System.git
    
 2. Navigate to the project directory:
   
@@ -77,9 +83,9 @@ The system has been thoroughly tested against core functional and edge-case scen
 ## 📂 Project Structure
 
 Student-Course-Management-System/
-├── Program.cs        # Main entry point and user interface menu
-├── STUDENTS.cs       # Student entity properties and management logic
-├── COURSES.cs        # Course entity properties and enrollment logic
+├── Program.cs        # Main entry point and student lookup loop
+├── STUDENTS.cs       # Student entity properties and interactive student menu
+├── COURSES.cs        # Course struct, overloaded indexers, and grade calculations
 └── .gitignore        # Specifies intentionally untracked files to ignore
 ---
 
