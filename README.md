@@ -1,11 +1,6 @@
 # 🎓 Student Course Management System
 
-<p align="left">
-  <img src="https://shields.io" alt="C#" />
-  <img src="https://shields.io" alt=".NET" />
-  <img src="https://shields.io" alt="Visual Studio" />
-  <img src="https://shields.io" alt="Status" />
-</p>
+![C#] [.NET] [Visual Studio] [Status]
 A console-based Student Course Management System built with C# and .NET. This application streamlines student registration, course enrollment, and academic performance tracking with built-in access control and defensive input handling.
 
 ---
