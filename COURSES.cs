@@ -92,8 +92,8 @@ namespace Student_Course
             }
             public double c_deg_avg()
             {
-                int sum = 0;
-                int avg = 0;
+                double avg = 0.0;
+                double sum = 0.0;
                 if (C_degree.Count == 0)
                 {
                     Console.WriteLine("No degrees found.");
